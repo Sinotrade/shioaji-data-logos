@@ -1,0 +1,36 @@
+{
+  "files": {
+    "tw/logos": {
+      "path": "tw/index.json",
+      "sha256": "a3c4fd7e49077ffd8128d340154f84718fb114b06ca77b6cd5be7fc0754eaadd",
+      "bytes": 529295,
+      "records": 1996,
+      "schema_version": "1.1.0",
+      "as_of": "2026-12-19"
+    },
+    "us/logos": {
+      "path": "us/index.json",
+      "sha256": "d91b135fadfaa84748b877b73eb3203fcddaea41569dbf17cb6b63bad0b53ded",
+      "bytes": 2737705,
+      "records": 11025,
+      "schema_version": "1.1.0",
+      "as_of": "2026-12-19"
+    },
+    "indexes/logos": {
+      "path": "indexes/index.json",
+      "sha256": "028e8d4bcbe6b3c1c14921fbf6ac8960dcb6eeff3701997ff7d42be04406aa97",
+      "bytes": 71559,
+      "records": 262,
+      "schema_version": "1.0.0",
+      "as_of": "2026-12-22"
+    },
+    "derivatives/logos": {
+      "path": "derivatives/index.json",
+      "sha256": "89c0dc6d15e9c22fe0b561d09551425b27d4400896d067acfc81dddab5431234",
+      "bytes": 113840,
+      "records": 388,
+      "schema_version": "1.0.0",
+      "as_of": "2026-12-22"
+    }
+  }
+}

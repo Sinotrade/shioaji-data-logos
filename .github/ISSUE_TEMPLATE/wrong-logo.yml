@@ -1,0 +1,32 @@
+name: 回報錯圖
+description: 回報台美股公司或基金標誌錯誤
+title: "[錯圖] "
+body:
+  - type: input
+    id: code
+    attributes:
+      label: 商品代號
+      placeholder: 例如 2330 或 BRK.B
+    validations:
+      required: true
+  - type: input
+    id: market
+    attributes:
+      label: 市場或交易所
+      placeholder: 例如 twse、tpex、NYSE 或 NASDAQ
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: 錯誤說明
+      description: 請說明目前顯示的圖案，以及應如何修正。
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: 正確官網連結
+      placeholder: https://example.com/
+    validations:
+      required: true

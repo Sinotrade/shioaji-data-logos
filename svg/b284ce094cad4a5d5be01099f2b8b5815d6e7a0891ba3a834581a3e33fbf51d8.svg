@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" fill="#ffffff"/><svg x="29.79258" y="29.79258" width="68.41484" height="68.41484" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#000000" />
+  <path d="M32.742 5C33.408 27.642 38.067 32.301 60.709 32.967V34.299C38.067 34.965 33.408 39.624 32.742 62.266H31.41C30.744 39.624 26.085 34.965 3.443 34.299V32.967C26.085 32.301 30.744 27.642 31.41 5H32.742Z" fill="#ffffff" />
+  <circle cx="32" cy="33" r="25.5" fill="url(#starGlow)" />
+  <defs>
+    <radialGradient id="starGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(32 33) rotate(90) scale(25.5)">
+      <stop stop-color="#ffffff" />
+      <stop offset="0.4" stop-color="#ffffff" stop-opacity="0.5" />
+      <stop offset="0.8" stop-color="#ffffff" stop-opacity="0.1" />
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+</svg></svg>

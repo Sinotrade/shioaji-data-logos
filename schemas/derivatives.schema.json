@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shioaji derivatives logos 1.0.0",
+  "description": "期貨與選擇權商品標誌索引，每個 root 一筆，圖即標的的圖。S 對應個股標誌，個股沒有標誌時不列入；I 對應指數標誌；標的代號為空的海外指數期貨使用該指數本身的標誌（例如標普 500、道瓊工業、那斯達克 100、費城半導體、富時 100、東證）；黃金與原油使用商品圖示；匯率期貨使用臺灣期貨交易所標誌。圖檔網址為 https://sinotrade.github.io/shioaji-data-logos/ 接上 svg/<svg>.svg 或 png/<png>.png，同一雜湊即同一檔案，可跨索引共用與快取。",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "region": {
+        "type": "string",
+        "const": "TW",
+        "description": "Shioaji SDK 的 region。"
+      },
+      "exchange": {
+        "type": "string",
+        "const": "TAIFEX",
+        "description": "Shioaji SDK 的 exchange。"
+      },
+      "root": {
+        "type": "string",
+        "pattern": "^[A-Z0-9]{3}$",
+        "description": "Shioaji SDK 的商品根代號（root），例如 TXF、CDF、TXO。同一 root 的各月份與履約價共用一張圖。"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "futures",
+          "option"
+        ],
+        "description": "futures 為期貨，option 為選擇權。kind 與 root 合為唯一鍵。"
+      },
+      "underlying_kind": {
+        "type": "string",
+        "enum": [
+          "S",
+          "I",
+          "C",
+          "E"
+        ],
+        "description": "同 SDK：S 股票、I 指數、C 商品、E 匯率。"
+      },
+      "underlying_code": {
+        "type": "string",
+        "description": "同 SDK 的標的代號，可能為空字串。S 時為台股代號，圖與 tw/logos 中同代號的一筆相同；I 且非空時為指數代號，圖與 indexes/logos 中 region 為 TW、同代號的一筆相同。"
+      },
+      "svg": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "pattern": "^[a-f0-9]{64}$",
+        "description": "svg/<hash>.svg，最終檔案的完整 64 碼小寫 SHA-256。null 時請取 PNG。"
+      },
+      "png": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$",
+        "description": "png/<hash>.png，128×128 方形 PNG 壓縮後的完整 64 碼小寫 SHA-256。"
+      },
+      "bg": {
+        "type": "string",
+        "pattern": "^#[a-f0-9]{6}$",
+        "description": "PNG 圓形外圈的底色，作為載入前佔位色。"
+      },
+      "dark_bg_safe": {
+        "type": "boolean",
+        "description": "false 表示底色接近深色主題底色，App 在深色模式要加 1px 外框。"
+      }
+    },
+    "required": [
+      "region",
+      "exchange",
+      "root",
+      "kind",
+      "underlying_kind",
+      "underlying_code",
+      "svg",
+      "png",
+      "bg",
+      "dark_bg_safe"
+    ],
+    "additionalProperties": false
+  }
+}

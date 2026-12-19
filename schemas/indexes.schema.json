@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shioaji indexes logos 1.0.0",
+  "description": "指數標誌索引，涵蓋 Shioaji SDK 指數清單的每一檔。圖檔網址為 https://sinotrade.github.io/shioaji-data-logos/ 接上 svg/<svg>.svg 或 png/<png>.png，同一雜湊即同一檔案，可跨索引共用與快取。",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "region": {
+        "type": "string",
+        "enum": [
+          "TW",
+          "US"
+        ],
+        "description": "Shioaji SDK 的 region。"
+      },
+      "exchange": {
+        "type": "string",
+        "enum": [
+          "TSE",
+          "OTC",
+          "TAIFEX",
+          "NASDAQ"
+        ],
+        "description": "Shioaji SDK 的 exchange。region、exchange、code 三欄合為唯一鍵。"
+      },
+      "code": {
+        "type": "string",
+        "pattern": "^[A-Z0-9]+$",
+        "description": "Shioaji SDK 指數代號，例如 IX0001（加權指數）、IX0043（櫃買指數）、NDX。"
+      },
+      "svg": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "pattern": "^[a-f0-9]{64}$",
+        "description": "svg/<hash>.svg，最終檔案的完整 64 碼小寫 SHA-256。null 時請取 PNG。"
+      },
+      "png": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$",
+        "description": "png/<hash>.png，128×128 方形 PNG 壓縮後的完整 64 碼小寫 SHA-256。"
+      },
+      "bg": {
+        "type": "string",
+        "pattern": "^#[a-f0-9]{6}$",
+        "description": "PNG 圓形外圈的底色，作為載入前佔位色。"
+      },
+      "dark_bg_safe": {
+        "type": "boolean",
+        "description": "false 表示底色接近深色主題底色，App 在深色模式要加 1px 外框。"
+      },
+      "confidence": {
+        "type": "string",
+        "enum": [
+          "verified",
+          "auto"
+        ],
+        "description": "verified 表示 兩個獨立來源的圖樣判定一致或經人工或模型逐檔核對，其餘為 auto。"
+      },
+      "source": {
+        "type": "string",
+        "enum": [
+          "index",
+          "provider"
+        ],
+        "description": "index 表示指數本身的標誌；provider 表示指數編製機構的標誌（TSE 為臺灣證券交易所、OTC 為證券櫃檯買賣中心、TAIFEX 為臺灣期貨交易所、NASDAQ 為 Nasdaq），多用於沒有專屬標誌的類股或主題指數。"
+      }
+    },
+    "required": [
+      "region",
+      "exchange",
+      "code",
+      "svg",
+      "png",
+      "bg",
+      "dark_bg_safe",
+      "confidence",
+      "source"
+    ],
+    "additionalProperties": false
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Shioaji us logos 1.1.0",
+  "description": "US 股票與基金標誌索引。圖檔網址為 https://sinotrade.github.io/shioaji-data-logos/ 接上 svg/<svg>.svg 或 png/<png>.png，同一雜湊即同一檔案，可跨索引共用與快取。",
+  "type": "array",
+  "items": {
+    "type": "object",
+    "properties": {
+      "code": {
+        "type": "string",
+        "pattern": "^[A-Z0-9]+([.][A-Z0-9]+)*$",
+        "description": "商品代號，保留前導零與點號，美股同 Shioaji SDK。"
+      },
+      "exchange": {
+        "type": "string",
+        "pattern": "^[A-Z]+$",
+        "description": "Shioaji SDK 交易所代碼。"
+      },
+      "region": {
+        "type": "string",
+        "const": "US",
+        "description": "Shioaji SDK 的 region（1.1.0 新增）。"
+      },
+      "svg": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "pattern": "^[a-f0-9]{64}$",
+        "description": "svg/<hash>.svg，最終檔案的完整 64 碼小寫 SHA-256。null 時請取 PNG。"
+      },
+      "png": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$",
+        "description": "png/<hash>.png，128×128 方形 PNG 壓縮後的完整 64 碼小寫 SHA-256。"
+      },
+      "bg": {
+        "type": "string",
+        "pattern": "^#[a-f0-9]{6}$",
+        "description": "PNG 圓形外圈的底色，作為載入前佔位色。"
+      },
+      "dark_bg_safe": {
+        "type": "boolean",
+        "description": "false 表示底色接近深色主題底色，App 在深色模式要加 1px 外框。"
+      },
+      "confidence": {
+        "type": "string",
+        "enum": [
+          "verified",
+          "auto"
+        ],
+        "description": "verified 表示 兩個獨立來源的圖樣判定一致或經人工或模型逐檔核對，其餘為 auto。"
+      }
+    },
+    "required": [
+      "code",
+      "exchange",
+      "region",
+      "svg",
+      "png",
+      "bg",
+      "dark_bg_safe",
+      "confidence"
+    ],
+    "additionalProperties": false
+  }
+}

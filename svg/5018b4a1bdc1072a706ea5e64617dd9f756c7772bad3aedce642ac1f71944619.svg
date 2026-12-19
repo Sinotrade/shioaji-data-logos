@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128"><rect width="128" height="128" fill="#0a0c10"/><svg x="22.07233" y="21.12659" width="80.70289" height="80.70289" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="8" fill="#0a0c10" />
+  <defs>
+    <clipPath id="qClip">
+      <path d="M32 8C18.75 8 8 18.75 8 32s10.75 24 24 24c4.5 0 8.7-1.24 12.3-3.4L50 60h7l-9.5-12.4C51.1 43.2 56 38 56 32 56 18.75 45.25 8 32 8zM32 12.5c10.77 0 19.5 8.73 19.5 19.5S42.77 51.5 32 51.5 12.5 42.77 12.5 32 21.23 12.5 32 12.5z" />
+    </clipPath>
+  </defs>
+  <path d="M32 8C18.75 8 8 18.75 8 32s10.75 24 24 24c4.5 0 8.7-1.24 12.3-3.4L50 60h7l-9.5-12.4C51.1 43.2 56 38 56 32 56 18.75 45.25 8 32 8z" fill="none" stroke="white" stroke-width="3" />
+  <g clip-path="url(#qClip)">
+    <line x1="6" y1="16" x2="58" y2="16" stroke="white" stroke-width="1.5" opacity="0.45" />
+    <line x1="6" y1="22" x2="58" y2="22" stroke="white" stroke-width="1.5" opacity="0.45" />
+    <line x1="6" y1="28" x2="58" y2="28" stroke="white" stroke-width="1.5" opacity="0.45" />
+    <line x1="6" y1="34" x2="58" y2="34" stroke="white" stroke-width="1.5" opacity="0.45" />
+    <line x1="6" y1="40" x2="58" y2="40" stroke="white" stroke-width="1.5" opacity="0.45" />
+    <line x1="6" y1="46" x2="58" y2="46" stroke="white" stroke-width="1.5" opacity="0.45" />
+    <line x1="6" y1="52" x2="58" y2="52" stroke="white" stroke-width="1.5" opacity="0.45" />
+  </g>
+</svg></svg>
